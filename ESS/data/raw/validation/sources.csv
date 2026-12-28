@@ -1,0 +1,14 @@
+﻿device_id,case,source_group,relative_path,bytes
+1-18,normal,normal,no-fault/1-18_2.csv,164445229
+1-18,normal,normal,no-fault/1-18_3.csv,554314830
+1-18,normal,normal,no-fault/1-18_4.csv,536611393
+1-18,normal,normal,no-fault/1-18_5.csv,77043431
+1-18,normal,normal,no-fault/1-18_6.csv,108840529
+1-18,normal,normal,no-fault/1-18_7.csv,557983997
+1-18,normal,normal,no-fault/1-18_8.csv,108697338
+1-18,normal,normal,no-fault/1-18_9.csv,539587003
+1-18,normal,normal,no-fault/1-18_10.csv,415841518
+1-18,normal,normal,no-fault/1-18_11.csv,542398594
+1-18,normal,normal,no-fault/1-18_12.csv,396912684
+11-2,fault,fault,南钢故障数据/自放电/11-2-Feb.csv,163802882
+11-2,fault,fault,南钢故障数据/自放电/11-2-Mar.csv,554116963
