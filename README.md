@@ -47,35 +47,11 @@ python validate.py --model-dir artifacts/model --output-dir artifacts/external_v
 
 Choose fresh output directories for repeat runs. Add `--ae-epochs 1 --regression-epochs 1` to the training command for a quick check. The [EV instructions](EV/README.md) and [ESS instructions](ESS/README.md) give the commands for extracting samples from original records.
 
-## Parameters
-
-| Setting | EV | ESS |
-|---|---:|---:|
-| Input window | 180 points at 30 s | 60 points at 18 s |
-| AE / regression epochs | 300 / 100 | 300 / 200 |
-| AE / regression learning rate | 0.0001 / 0.0005 | 0.0001 / 0.0005 |
-| Batch size | 64 | 64 |
-| AE encoding dimension | 32 | 32 |
-| Convolution kernel sizes | 5 and 3 | 5 and 3 |
-| Regression dropout | 0.3 | 0.3 |
-| Random seed | 42 | 42 |
-| RCC threshold and CUSUM reference | 2.75 Ah | 9.27 Ah |
-| CUSUM alarm threshold | 15 Ah | 6 Ah |
-
-Both stages use Adam and save the checkpoint with the lowest validation MAE.
-
 ## Results
 
-The external validation archives cover the following devices and charging cycles. The number of ΔQ references is the number of cell windows with a corresponding capacity target.
-
-| Project | Validation case | Valid charging cycles | ΔQ references |
-|---|---|---:|---:|
-| EV | Normal vehicle 8 | 16 | 358 |
-| EV | Fault vehicle 358 | 58 | 400 |
-| ESS | Normal unit 1-18 | 110 | 45,760 |
-| ESS | Fault unit 11-2 | 46 | 19,136 |
-
-For each run, `training_summary.json` reports the device split and held-out capacity error. `validation_summary.json` reports capacity error wherever reference labels are available and lists the first alarm cycle for each flagged cell. The prediction files contain the per-cycle ΔQ, RCC, CUSUM, and alarm arrays. Reported errors and alarms depend on the checkpoint supplied to the script.
+- **EV validation.** Normal vehicle 8 has 16 valid charging cycles and 358 cell windows with ΔQ reference labels. Fault vehicle 358 has 58 valid cycles and 400 labeled windows.
+- **ESS validation.** Normal unit 1-18 has 110 valid charging cycles and 45,760 ΔQ reference labels. Fault unit 11-2 has 46 valid cycles and 19,136 reference labels.
+- **Capacity and alarm outputs.** `training_summary.json` records the device split and held-out capacity error. `validation_summary.json` reports ΔQ errors against available references and the first alarm cycle for each flagged cell. The prediction files store ΔQ, RCC, CUSUM, and alarm status for each cell and cycle.
 
 ## Citation
 
